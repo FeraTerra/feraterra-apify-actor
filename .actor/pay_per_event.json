@@ -1,0 +1,29 @@
+{
+  "events": {
+    "wallet-audit": {
+      "eventTitle": "0x Wallet Execution Audit (up to 2,000 fills)",
+      "eventDescription": "Empirical maker/taker fee drag, 60-second post-fill adverse selection markout, and shock-pause counterfactuals.",
+      "eventPriceUsd": 0.05
+    },
+    "copy-trade-sim": {
+      "eventTitle": "Whale Copy-Trade Feasibility & 9-Point Latency Matrix",
+      "eventDescription": "Simulates copying a 0x whale under maker-to-taker fee flip, live L2 depth walk, and 100ms to 60s reaction lag.",
+      "eventPriceUsd": 0.10
+    },
+    "spread-autotune": {
+      "eventTitle": "Closed-Loop C++23 L3 FIFO Spread Auto-Tune & Guard Synthesis",
+      "eventDescription": "Replays live market tape in the C++23 L3 FIFO matching engine across half-spreads and synthesizes feraterra guard thresholds.",
+      "eventPriceUsd": 0.35
+    },
+    "full-market-scan": {
+      "eventTitle": "Cross-Venue Live L2 Funding Carry & Complement Arb Scan",
+      "eventDescription": "Walks live Hyperliquid l2Book ladders and Polymarket binary/negRisk books for net carry and arbitrage edge.",
+      "eventPriceUsd": 0.10
+    },
+    "whale-discovery": {
+      "eventTitle": "Active Live Hyperliquid & Polymarket Whale Discovery",
+      "eventDescription": "Discovers active 0x whales from public Hyperliquid and Polymarket tapes and leaderboards.",
+      "eventPriceUsd": 0.02
+    }
+  }
+}

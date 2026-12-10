@@ -1,0 +1,76 @@
+{
+  "title": "Fera Terra 0x Whale Audit, Copy-Sim, C++23 Spread Auto-Tuner & Live L2 Scanner",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "action": {
+      "title": "Diagnostic Action",
+      "type": "string",
+      "description": "Choose which execution diagnostic or simulation to run.",
+      "enum": [
+        "audit_wallet",
+        "simulate_copy_trade",
+        "tune_wallet",
+        "scan_markets",
+        "discover_whales"
+      ],
+      "default": "simulate_copy_trade",
+      "editor": "select"
+    },
+    "wallet": {
+      "title": "0x Wallet Address (or 'sample')",
+      "type": "string",
+      "description": "42-character public 0x Hyperliquid or Polymarket address, or 'sample' to pull an active live whale automatically.",
+      "default": "sample",
+      "editor": "textfield"
+    },
+    "venue": {
+      "title": "Target Venue",
+      "type": "string",
+      "description": "Exchange venue to query ('auto' detects Hyperliquid vs. Polymarket for wallet actions; 'all' scans both venues).",
+      "enum": [
+        "auto",
+        "hyperliquid",
+        "polymarket",
+        "all"
+      ],
+      "default": "auto",
+      "editor": "select"
+    },
+    "clip_usd": {
+      "title": "Copy-Sim / L2 Book-Walk Clip Size (USD)",
+      "type": "integer",
+      "description": "Follower notional trade size in USD for L2 book-walk and copy-trade simulation.",
+      "default": 1000,
+      "minimum": 25,
+      "maximum": 250000
+    },
+    "reaction_delay_ms": {
+      "title": "Copy-Trade Reaction Lag (ms)",
+      "type": "integer",
+      "description": "Follower indexing and order-submission lag in milliseconds (e.g. 250, 1000, 2000, 5000, 15000).",
+      "default": 2000,
+      "minimum": 25,
+      "maximum": 300000
+    },
+    "max_fills": {
+      "title": "Maximum Fills to Analyze",
+      "type": "integer",
+      "description": "Number of recent public fills to evaluate (10 to 2000).",
+      "default": 250,
+      "minimum": 10,
+      "maximum": 2000
+    },
+    "top": {
+      "title": "Top Markets / Whales Limit",
+      "type": "integer",
+      "description": "Number of live L2 books per venue (for scan_markets) or active whales (for discover_whales).",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 60
+    }
+  },
+  "required": [
+    "action"
+  ]
+}
