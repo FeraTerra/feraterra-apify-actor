@@ -73,7 +73,6 @@
       "title": "Fera Terra License Key (Optional for >50-fill Copy-Sim, Auto-Tuner & Full L2 Scan)",
       "type": "string",
       "description": "Optional ft_live_... key from https://feraterra.app/buy/pass_7d ($9 7-Day Pro Pass) or Base/Polygon/Arbitrum USDC claim.",
-      "default": "",
       "editor": "textfield",
       "isSecret": true
     },
