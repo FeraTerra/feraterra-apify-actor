@@ -6,6 +6,22 @@
   "version": "1.3",
   "buildTag": "latest",
   "input": "./INPUT_SCHEMA.json",
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "Fera Terra Wallet Audit & Copy-Trade Simulation Output",
+    "properties": {
+      "dataset": {
+        "type": "string",
+        "title": "Audit & Simulation Dataset Items",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      },
+      "report": {
+        "type": "string",
+        "title": "JSON Result Record (OUTPUT)",
+        "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+      }
+    }
+  },
   "dockerfile": "../Dockerfile",
   "usesStandbyMode": false,
   "categories": [
