@@ -1,8 +1,8 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Fera Terra Polymarket & Hyperliquid 0x Whale Auditor & L2 Execution API",
-    "version": "1.3.7",
+    "title": "Fera Terra Polymarket & Hyperliquid Live Alpha Radar, Whale Copy-Alpha & L2 Execution API",
+    "version": "2.1.0",
     "description": "Audit any public 0x Hyperliquid or Polymarket wallet for fee drag and 60s stale-quote pick-offs, simulate copying 0x whales under live L2 depth and reaction lag, auto-tune maker spreads in a C++23 L3 FIFO matching engine, and scan live cross-venue L2 order books.",
     "contact": {
       "name": "Fera Terra Engineering",
@@ -256,6 +256,55 @@
         "responses": {
           "200": {
             "description": "Two-book C++23 L3 FIFO multi-leg arbitrage simulation report"
+          }
+        }
+      }
+    },
+    "/api/whales/leaderboard": {
+      "get": {
+        "operationId": "rankCopyableWhales",
+        "summary": "Live Copy-Alpha Whale Leaderboard ranking active Hyperliquid & Polymarket whales by net follower copy PnL",
+        "parameters": [
+          {"name": "venue", "in": "query", "schema": {"type": "string", "enum": ["all", "hyperliquid", "polymarket"], "default": "all"}},
+          {"name": "clip_usd", "in": "query", "schema": {"type": "number", "default": 1000}},
+          {"name": "reaction_delay_ms", "in": "query", "schema": {"type": "number", "default": 2000}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "default": 10, "minimum": 1, "maximum": 16}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Empirical follower copy-PnL whale ranking separating copyable whales from maker-rebate traps"
+          }
+        }
+      }
+    },
+    "/api/radar/live": {
+      "get": {
+        "operationId": "computeLiveAlphaRadar",
+        "summary": "24/7 Live Alpha, Whale-Conviction & L2-Dislocation Radar across Hyperliquid & Polymarket",
+        "parameters": [
+          {"name": "venue", "in": "query", "schema": {"type": "string", "enum": ["all", "hyperliquid", "polymarket"], "default": "all"}},
+          {"name": "clip_usd", "in": "query", "schema": {"type": "number", "default": 1000}},
+          {"name": "reaction_delay_ms", "in": "query", "schema": {"type": "number", "default": 2000}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "default": 12, "minimum": 1, "maximum": 24}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Live ranked whale conviction entries, L2-walked bundle arbs, funding carry dislocations, and maker-trap warnings"
+          }
+        }
+      }
+    },
+    "/api/audit/resolve": {
+      "get": {
+        "operationId": "resolvePolymarketHandleOrWallet",
+        "summary": "Resolve any Polymarket @username, profile URL, or 0x address to canonical 0x wallet and venue",
+        "parameters": [
+          {"name": "q", "in": "query", "required": true, "schema": {"type": "string", "example": "@Theo4"}},
+          {"name": "venue", "in": "query", "schema": {"type": "string", "enum": ["auto", "hyperliquid", "polymarket"], "default": "auto"}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Resolved canonical 0x wallet address, venue, and handle"
           }
         }
       }

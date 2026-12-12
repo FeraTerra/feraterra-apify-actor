@@ -15,6 +15,7 @@ import urllib.request
 
 from apify import Actor
 
+from arenatwin.alpha_radar import compute_live_alpha_radar
 from arenatwin.copy_simulator import simulate_copy_trading
 from arenatwin.license import resolve_license
 from arenatwin.market_scanner import scan_markets
@@ -23,12 +24,15 @@ from arenatwin.wallet_audit import (
     discover_active_whales,
     fetch_sample_active_hyperliquid_wallet,
     fetch_sample_active_polymarket_wallet,
+    resolve_wallet_identifier,
 )
+from arenatwin.whale_leaderboard import rank_copyable_whales
 
 BILLING_ORIGIN = "https://feraterra.app"
 UPGRADE_METADATA = {
+    "one_click_24h_pass_2usd_card": f"{BILLING_ORIGIN}/buy/pass_1d?src=apify_actor",
     "one_click_7d_pass_9usd_card": f"{BILLING_ORIGIN}/buy/pass_7d?src=apify_actor",
-    "one_click_usdc_unlock_25c_or_9usd": f"{BILLING_ORIGIN}/audit?pay=usdc",
+    "one_click_usdc_unlock_25c_or_2usd": f"{BILLING_ORIGIN}/radar",
     "x402_usdc_info": f"{BILLING_ORIGIN}/api/billing/x402-info",
     "cli_unlock_command": "pip install -U feraterra && feraterra unlock",
 }
@@ -43,7 +47,8 @@ def _resolve_wallet_input(raw_wallet: str, venue: str) -> tuple[str, str]:
         if w.lower() == "sample_polymarket" or v == "polymarket":
             return fetch_sample_active_polymarket_wallet(), "polymarket"
         return fetch_sample_active_hyperliquid_wallet("BTC"), "hyperliquid"
-    return w, v
+    res = resolve_wallet_identifier(w, venue=v)
+    return str(res["wallet"]), str(res.get("venue") or v)
 
 
 async def _try_apify_ppe_charge(event_name: str) -> bool:
@@ -73,7 +78,7 @@ def _has_valid_ft_license(raw_key: str) -> bool:
     cleaned = (raw_key or "").strip()
     if not cleaned:
         return False
-    claims, limits = resolve_license(explicit_key=cleaned, env={"FERATERRA_LICENSE_KEY": cleaned})
+    claims, limits = resolve_license(license_key=cleaned, env={"FERATERRA_LICENSE_KEY": cleaned})
     return claims is not None and limits.tier != "hobby"
 
 
@@ -232,6 +237,54 @@ async def main() -> None:
             wh_venue = raw_venue if raw_venue in ("all", "hyperliquid", "polymarket") else "all"
             result = await asyncio.to_thread(discover_active_whales, venue=wh_venue, limit=min(15, top_n))
             result["upgrade_options"] = UPGRADE_METADATA
+
+        elif action == "rank_copyable_whales":
+            ppe_ok = await _try_apify_ppe_charge("copy-alpha-leaderboard")
+            lb_venue = raw_venue if raw_venue in ("all", "hyperliquid", "polymarket") else "all"
+            is_unmasked = bool(ppe_ok or has_key)
+            if pay_tx and not is_unmasked:
+                result = await asyncio.to_thread(
+                    _proxy_paid_remote_call,
+                    f"/api/x402/whales?venue={lb_venue}&clip_usd={int(clip_usd)}&reaction_delay_ms={int(reaction_delay_ms)}&limit={min(16, top_n)}",
+                    None,
+                    lic_key,
+                    pay_tx,
+                )
+            else:
+                result = await asyncio.to_thread(
+                    rank_copyable_whales,
+                    venue=lb_venue,
+                    clip_usd=clip_usd,
+                    reaction_delay_ms=reaction_delay_ms,
+                    limit=min(16, top_n),
+                    is_licensed=is_unmasked,
+                )
+                if not is_unmasked:
+                    result["upgrade_options"] = UPGRADE_METADATA
+
+        elif action == "live_alpha_radar":
+            ppe_ok = await _try_apify_ppe_charge("live-alpha-radar")
+            rd_venue = raw_venue if raw_venue in ("all", "hyperliquid", "polymarket") else "all"
+            is_unmasked = bool(ppe_ok or has_key)
+            if pay_tx and not is_unmasked:
+                result = await asyncio.to_thread(
+                    _proxy_paid_remote_call,
+                    f"/api/x402/radar?venue={rd_venue}&clip_usd={int(clip_usd)}&reaction_delay_ms={int(reaction_delay_ms)}&limit={min(24, top_n)}",
+                    None,
+                    lic_key,
+                    pay_tx,
+                )
+            else:
+                result = await asyncio.to_thread(
+                    compute_live_alpha_radar,
+                    venue=rd_venue,
+                    clip_usd=clip_usd,
+                    reaction_delay_ms=reaction_delay_ms,
+                    limit=min(24, top_n),
+                    is_licensed=is_unmasked,
+                )
+                if not is_unmasked:
+                    result["upgrade_options"] = UPGRADE_METADATA
         else:
             raise ValueError(f"Unsupported action {action!r}.")
 

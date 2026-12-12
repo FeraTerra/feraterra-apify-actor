@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
   "name": "feraterra-polymarket-hyperliquid-auditor",
-  "title": "Polymarket & Hyperliquid 0x Whale Execution Auditor & Copy-Trade Simulator",
-  "description": "Audit any public 0x Hyperliquid or Polymarket wallet for 60s stale-quote bleed and exchange fees, simulate whale copy-trading under live L2 depth and reaction lag, sweep C++23 optimal maker spreads, and scan live cross-venue L2 books.",
-  "version": "1.3",
+  "title": "Polymarket & Hyperliquid Whale Copy-Alpha Radar, 0x Auditor & Copy-Trade Simulator",
+  "description": "Rank live copyable Hyperliquid and Polymarket whales by net follower PnL, stream live L2-walked alpha & funding-carry dislocations, resolve Polymarket @usernames, audit 0x wallets, and synthesize runnable Python copy-filter bots.",
+  "version": "2.1",
   "buildTag": "latest",
   "input": "./INPUT_SCHEMA.json",
   "output": {

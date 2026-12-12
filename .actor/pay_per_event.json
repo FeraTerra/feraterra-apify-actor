@@ -24,6 +24,16 @@
       "eventTitle": "Active Live Hyperliquid & Polymarket Whale Discovery",
       "eventDescription": "Discovers active 0x whales from public Hyperliquid and Polymarket tapes and leaderboards.",
       "eventPriceUsd": 0.02
+    },
+    "copy-alpha-leaderboard": {
+      "eventTitle": "Live Copy-Alpha Whale Leaderboard (Unmasked Top 1..16 Whales)",
+      "eventDescription": "Ranks active Hyperliquid and Polymarket whales by empirical net follower copy PnL under maker-to-taker fee flip, live L2 book walk, and reaction lag.",
+      "eventPriceUsd": 0.15
+    },
+    "live-alpha-radar": {
+      "eventTitle": "24/7 Live Alpha, Whale-Conviction & L2-Dislocation Radar",
+      "eventDescription": "Synthesizes live net-positive whale conviction entries, L2-walked Polymarket bundle arbs, Hyperliquid 7-day funding carry, and Cockpit basket JSON.",
+      "eventPriceUsd": 0.15
     }
   }
 }

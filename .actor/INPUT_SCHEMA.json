@@ -4,23 +4,25 @@
   "schemaVersion": 1,
   "properties": {
     "action": {
-      "title": "Diagnostic Action",
+      "title": "Diagnostic or Live Alpha Action",
       "type": "string",
-      "description": "Choose which execution diagnostic or simulation to run.",
+      "description": "Choose which live alpha radar, whale leaderboard, or execution simulation to run.",
       "enum": [
-        "audit_wallet",
+        "live_alpha_radar",
+        "rank_copyable_whales",
         "simulate_copy_trade",
+        "audit_wallet",
         "tune_wallet",
         "scan_markets",
         "discover_whales"
       ],
-      "default": "simulate_copy_trade",
+      "default": "live_alpha_radar",
       "editor": "select"
     },
     "wallet": {
-      "title": "0x Wallet Address (or 'sample')",
+      "title": "0x Wallet Address, Polymarket @username, or 'sample'",
       "type": "string",
-      "description": "42-character public 0x Hyperliquid or Polymarket address, or 'sample' to pull an active live whale automatically.",
+      "description": "42-character public 0x Hyperliquid/Polymarket address, Polymarket @username (e.g. @Theo4), profile URL, or 'sample'.",
       "default": "sample",
       "editor": "textfield"
     },
